@@ -20,13 +20,13 @@ public class base {
         
     }
 
-    // @AfterClass
-    // public void tearDown() {
-    //     if (browser != null) {
-    //         browser.close();
-    //     }
-    //     if (playwright != null) {
-    //         playwright.close();
-    //     }
-    // }
+    @AfterClass
+    public void tearDown() {
+        if (browser != null) {
+            browser.close();
+        }
+        if (playwright != null) {
+            playwright.close();
+        }
+    }
 }

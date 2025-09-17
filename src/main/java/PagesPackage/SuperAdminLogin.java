@@ -8,9 +8,10 @@ public class SuperAdminLogin {
     private String emailField = "//input[@id='email']";
     private String passwordField = "//input[@id='password']";
     private String loginButton = "//button[@type='submit']";
-    public String emailerrormsg = "(//p[@class='text-danger fs-6'])[1]";
-    public String passerrormsg = "(//p[@class='text-danger fs-6'])[2]";
+    public String emailerrormsg = "//p[@class='text-danger fs-6']";
+    public String passerrormsg = "//p[normalize-space()='The Password field is required']";
     public String toastmsg = "//h2[@id='swal2-title']";
+    public String Welcome = "//span[normalize-space()='Welcome Back,']";
 
 
     public SuperAdminLogin(Page page)
@@ -36,13 +37,28 @@ public class SuperAdminLogin {
     }
 
 
-    public String ShowEmailError()
+    public String ShowEmailFunx()
     {
-      return page.locator(emailField).textContent();
+      return page.locator(emailerrormsg).textContent();
     }
 
-    public String ShowPasswordError()
+    public String ShowPasswordFunx()
     {
-      return page.locator(passwordField).textContent();
+      return page.locator(passerrormsg).textContent();
     }
+
+    public String ShowToastFunx()
+    {
+      return page.locator(toastmsg).textContent();
+    }
+
+    public String WelcomeFunx()
+    {
+      return page.locator(Welcome).textContent();
+    }
+
+   
+
+
+
 }
